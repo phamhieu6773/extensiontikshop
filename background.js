@@ -17,6 +17,7 @@ const API_BASE = '/api/v1/extension';
 
 // Máy chủ nhận dữ liệu đồng bộ — cố định, người dùng không cần nhập. Đổi khi deploy.
 const SERVER_URL = 'https://app.tiktrawl.com';
+// const SERVER_URL = 'http://localhost:9000';
 
 function isEmpty(value) {
   return value === '' || value == null || (Array.isArray(value) && value.length === 0);
@@ -217,9 +218,9 @@ chrome.action.onClicked.addListener((tab) => {
     return;
   }
   toggleOverlay(tab.id).then(() => chrome.action.setBadgeText({ text: '', tabId: tab.id })).catch((err) => {
-    console.warn('[POD Crawler] Không mở được panel trên trang này', err);
+    console.warn('[POD Tiktrawl] Không mở được panel trên trang này', err);
     chrome.action.setBadgeBackgroundColor({ color: '#dc2626', tabId: tab.id });
     chrome.action.setBadgeText({ text: '!', tabId: tab.id });
-    chrome.action.setTitle({ title: 'POD Crawler không chạy được trên trang này', tabId: tab.id });
+    chrome.action.setTitle({ title: 'POD Tiktrawl không chạy được trên trang này', tabId: tab.id });
   });
 });

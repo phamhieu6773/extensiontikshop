@@ -1,6 +1,7 @@
 /* "Get product" button injected into product cards. !important guards against marketplace CSS.
  * Overlaid on top of the card's own image: appending it after the card content pushed it next to
- * the following row, where it looked like it belonged to the card below. */
+ * the following row, where it looked like it belonged to the card below.
+ * Same "neon" palette as the panel / TikShop web app. */
 .pcx-get-btn {
   all: unset !important;
   box-sizing: border-box !important;
@@ -12,22 +13,31 @@
   width: auto !important;
   z-index: 2147483000 !important;
   padding: 8px 10px !important;
-  border-radius: 6px !important;
-  background: rgba(17, 17, 17, 0.92) !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(143, 211, 255, 0.35) !important;
+  background: rgba(0, 16, 59, 0.9) !important;
   color: #fff !important;
   font: 600 13px/1.2 -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
   letter-spacing: 0.2px !important;
   text-align: center !important;
   cursor: pointer !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 4px 16px rgba(0, 6, 25, 0.45) !important;
+  transition: background 0.15s, border-color 0.15s !important;
 }
 
 .pcx-get-btn:hover {
-  background: #0f9488 !important;
+  background: linear-gradient(90deg, #1d4ed8 0%, #6d0fe0 50%, #f121f3 100%) !important;
+  border-color: transparent !important;
 }
 
 .pcx-get-btn.pcx-saved {
-  background: #0f766e !important;
+  background: rgba(0, 16, 59, 0.9) !important;
+  border-color: #22d3a6 !important;
+  color: #b8ffe9 !important;
+}
+
+.pcx-get-btn.pcx-saved:hover {
+  background: rgba(11, 32, 87, 0.95) !important;
 }
 
 .pcx-get-btn:disabled {

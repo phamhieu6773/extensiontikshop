@@ -31,11 +31,17 @@ function toast(message, isError = false) {
   toastTimer = setTimeout(() => (el.hidden = true), 3500);
 }
 
+// Buttons with an icon keep their text in a .lbl span, so changing the label keeps the icon.
+function setLabel(button, text) {
+  const label = button.querySelector('.lbl') || button;
+  if (label.textContent !== text) label.textContent = text;
+}
+
 // Runs an async action while showing a busy label on the button.
 async function withBusy(button, busyLabel, action) {
   button.dataset.busy = '1';
   button.disabled = true;
-  button.textContent = busyLabel;
+  setLabel(button, busyLabel);
   try {
     await action();
   } catch (err) {
@@ -49,7 +55,7 @@ async function withBusy(button, busyLabel, action) {
 // Updates a toolbar button unless it is showing a busy state.
 function setButton(button, text, disabled) {
   if (button.dataset.busy) return;
-  button.textContent = text;
+  setLabel(button, text);
   button.disabled = disabled;
 }
 
@@ -111,30 +117,37 @@ function starsHtml(rating) {
   return `<span class="stars" title="${rating}/5">${'★'.repeat(full)}${'☆'.repeat(5 - full)}</span> <span class="muted">${rating}</span>`;
 }
 
+const svgIcon = (paths, size = 16) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICON_EDIT = svgIcon('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', 15);
+const ICON_DELETE = svgIcon('<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', 15);
+const ICON_BOX = svgIcon('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>', 36);
+
 function productHtml(p) {
   const image = (p.images || [])[0];
+  const imageCount = (p.images || []).length;
   const url = safeUrl(p.url);
   const rating = starsHtml(p.rating);
   return `
     <li class="product" data-key="${esc(p.key)}">
       <a class="thumb" href="${esc(url)}" target="_blank" rel="noopener">
         ${image ? `<img src="${esc(safeUrl(image))}" loading="lazy" referrerpolicy="no-referrer" alt="">` : 'Không có ảnh'}
+        ${imageCount ? `<span class="img-count" title="${imageCount} ảnh">${imageCount} ảnh</span>` : ''}
       </a>
       <div class="info">
         <a class="title" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(p.title)}">${esc(p.title || '(Không có tiêu đề)')}</a>
         <div class="meta">
           <span class="tag">${esc(PCX.SITE_NAMES[p.site] || p.site)}</span>
           ${p.priceText ? `<span class="price">${esc(p.priceText)}</span>` : ''}
-          ${p.shop ? `<span class="muted">Shop: ${esc(p.shop)}</span>` : ''}
-          <span class="muted">${(p.images || []).length} ảnh</span>
           ${p.editedAt ? '<span class="tag edited">Đã sửa</span>' : ''}
           ${p.syncedAt ? '<span class="tag ok">Đã đồng bộ</span>' : ''}
         </div>
+        ${p.shop ? `<div class="muted" style="font-size:12px">Shop: ${esc(p.shop)}</div>` : ''}
         ${rating || p.reviews ? `<div class="rating-row">${rating}${p.reviews ? ` <span class="muted">(${esc(p.reviews)} đánh giá)</span>` : ''}</div>` : ''}
-        <div class="row-actions">
-          <button class="btn primary sm" data-action="edit">Sửa</button>
-          <button class="btn danger sm" data-action="delete">Xoá</button>
-        </div>
+      </div>
+      <div class="row-actions">
+        <button type="button" data-action="edit" title="Sửa" aria-label="Sửa">${ICON_EDIT}</button>
+        <button type="button" data-action="delete" title="Xoá" aria-label="Xoá">${ICON_DELETE}</button>
       </div>
     </li>`;
 }
@@ -142,11 +155,14 @@ function productHtml(p) {
 function renderWelcome() {
   const el = $('welcome');
   if (!state.auth) {
-    el.innerHTML = '<span>👋 Xin chào, Khách</span><span class="muted">Đăng nhập để bắt đầu</span>';
+    el.innerHTML = '<span class="who"><span class="dot guest"></span><span class="muted">Chưa đăng nhập</span></span>';
     return;
   }
   const where = state.auth.offline ? 'Offline' : new URL(state.auth.serverUrl).host;
-  el.innerHTML = `<span>👋 Chào mừng trở lại, <b>${esc(state.auth.name)}</b> <span class="muted">(${esc(where)})</span></span>
+  el.innerHTML = `<span class="who" title="${esc(where)}">
+      <span class="dot ${state.auth.offline ? 'off' : ''}"></span><b>${esc(state.auth.name)}</b>
+      <span class="muted">${esc(where)}</span>
+    </span>
     <button class="link-btn" id="btnLogout" type="button">Đăng xuất</button>`;
   $('btnLogout').onclick = async () => {
     if (await confirmBox('Đăng xuất khỏi tài khoản? Sản phẩm đã lấy vẫn được giữ lại.', 'Đăng xuất')) send('LOGOUT');
@@ -180,6 +196,10 @@ function render() {
   const duplicates = PCX.findDuplicateKeys(state.products).length;
   const pending = state.products.filter((p) => !p.syncedAt).length;
 
+  $('statTotal').textContent = state.products.length;
+  $('statPending').textContent = pending;
+  $('statDup').textContent = duplicates;
+
   setButton($('btnGetAll'), 'Lấy tất cả sản phẩm', false);
   setButton($('btnDeleteAll'), `${filtered ? 'Xoá đang lọc' : 'Xoá tất cả'} (${items.length})`, !items.length);
   setButton($('btnDedupe'), `Xoá trùng lặp (${duplicates})`, !duplicates);
@@ -194,9 +214,11 @@ function render() {
 
   const empty = $('empty');
   empty.hidden = items.length > 0;
-  empty.textContent = state.products.length
-    ? 'Không có sản phẩm nào khớp bộ lọc.'
-    : 'Chưa có sản phẩm. Mở trang Etsy, Amazon, eBay... rồi bấm "Get product" trên từng sản phẩm hoặc "Lấy tất cả sản phẩm".';
+  empty.innerHTML = `${ICON_BOX}<span>${
+    state.products.length
+      ? 'Không có sản phẩm nào khớp bộ lọc.'
+      : 'Chưa có sản phẩm. Mở trang Etsy, Amazon, eBay... rồi bấm "Get product" trên từng sản phẩm hoặc "Lấy tất cả sản phẩm".'
+  }</span>`;
 }
 
 // ---------- login ----------
@@ -206,7 +228,7 @@ $('loginForm').addEventListener('submit', async (e) => {
   errorEl.hidden = true;
   const button = $('btnLogin');
   button.disabled = true;
-  button.textContent = 'Đang đăng nhập...';
+  setLabel(button, 'Đang đăng nhập...');
   try {
     await send('LOGIN', { apiKey: $('apiKey').value });
     $('apiKey').value = '';
@@ -215,7 +237,7 @@ $('loginForm').addEventListener('submit', async (e) => {
     errorEl.hidden = false;
   } finally {
     button.disabled = false;
-    button.textContent = 'Đăng nhập';
+    setLabel(button, 'Đăng nhập');
   }
 });
 
@@ -269,14 +291,14 @@ $('exportMenu').addEventListener('click', async (e) => {
     } else if (kind === 'images') {
       let count = 0;
       for (const p of items) {
-        const folder = `pod-crawler/${[slugify(p.title), p.productId].filter(Boolean).join('-')}`;
+        const folder = `pod-tiktrawl/${[slugify(p.title), p.productId].filter(Boolean).join('-')}`;
         (p.images || []).forEach((url, i) => {
           if (safeUrl(url) === '#') return;
           chrome.downloads.download({ url, filename: `${folder}/${i + 1}.${imageExt(url)}`, conflictAction: 'uniquify', saveAs: false });
           count++;
         });
       }
-      toast(`Đang tải ${count} ảnh vào thư mục Downloads/pod-crawler`);
+      toast(`Đang tải ${count} ảnh vào thư mục Downloads/pod-tiktrawl`);
     }
   } catch (err) {
     toast(`Lỗi xuất file: ${err.message}`, true);

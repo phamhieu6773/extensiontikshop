@@ -1,4 +1,4 @@
-# POD Crawler — Chrome Extension
+# POD Tiktrawl — Chrome Extension
 
 Lấy sản phẩm từ **Etsy, Amazon, eBay, Redbubble, SHEIN, AliExpress, TikTok Shop**, quản lý, sửa, xuất file và đồng bộ lên server của bạn.
 
@@ -7,14 +7,14 @@ Lấy sản phẩm từ **Etsy, Amazon, eBay, Redbubble, SHEIN, AliExpress, TikT
 1. Mở `chrome://extensions`
 2. Bật **Developer mode** (Chế độ nhà phát triển) ở góc trên bên phải
 3. Bấm **Load unpacked** (Tải tiện ích đã giải nén) → chọn thư mục `C:\extension`
-4. Ghim icon **P** màu xanh lên thanh công cụ cho tiện
+4. Ghim icon **P** (nền gradient xanh → hồng) lên thanh công cụ cho tiện
 5. **Tải lại (F5)** các tab Etsy/Amazon... đang mở sẵn
 
 Sau khi sửa code: vào `chrome://extensions` → bấm nút ⟳ trên extension → F5 lại trang web.
 
 ## Cách dùng
 
-- **Nút tròn xanh** ở góc phải trang: mở/đóng panel (hoặc bấm icon extension trên thanh công cụ).
+- **Nút vuông gradient** ở góc phải trang: mở/đóng panel (hoặc bấm icon extension trên thanh công cụ).
   Panel luôn nổi ngay trên trang đang xem, trên mọi trang web. Riêng các trang của Chrome (`chrome://`, Chrome Web Store) không cho chèn giao diện nên panel mở ở thanh bên (Side Panel).
 - **Đăng nhập**: nhập API Key (lấy trên web TikShop: menu **Tài khoản → API key extension**). Server URL được fix cứng trong hằng `SERVER_URL` ở `background.js` (`https://app.tiktrawl.com`; đổi sang `http://localhost:9000` khi chạy máy local), hoặc bấm **Dùng offline** nếu chỉ cần lấy và xuất file.
 - **⬇ Get product** trên ảnh mỗi sản phẩm: lưu sản phẩm đó. Extension tự mở trang chi tiết ở nền để lấy **đủ bộ ảnh**, nên mất một hai giây.
@@ -22,7 +22,7 @@ Sau khi sửa code: vào `chrome://extensions` → bấm nút ⟳ trên extensio
 - **Lấy tất cả sản phẩm**: lưu mọi sản phẩm đang hiển thị trên trang (cuộn hết trang trước để trang tải đủ). Cũng lấy đủ ảnh từng sản phẩm, mỗi lúc 3 sản phẩm để sàn không chặn — trang nhiều sản phẩm sẽ chờ lâu hơn.
 - **Sửa**: đổi tiêu đề, giá, tags, mô tả, thêm/xoá ảnh, chọn ảnh chính.
 - **Xoá trùng lặp**: xoá sản phẩm trùng tiêu đề hoặc trùng ảnh chính (giữ bản lấy trước).
-- **Xuất sản phẩm**: CSV (mở bằng Excel), JSON, hoặc tải toàn bộ ảnh về `Downloads/pod-crawler/`.
+- **Xuất sản phẩm**: CSV (mở bằng Excel), JSON, hoặc tải toàn bộ ảnh về `Downloads/pod-tiktrawl/`.
 - **Tìm kiếm / lọc theo sàn**: các nút Xoá / Xuất chỉ áp dụng cho danh sách đang lọc.
 - **Đồng bộ lên server**: gửi các sản phẩm chưa đồng bộ lên server.
 

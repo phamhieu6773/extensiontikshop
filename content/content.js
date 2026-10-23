@@ -26,25 +26,29 @@
   const BAG_ICON =
     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
 
+  // Cùng tông "neon" với panel / web TikShop: nền navy, điểm nhấn gradient xanh → tím → hồng
   const UI_CSS = `
-    .panel { position: fixed; top: 0; right: 0; height: 100vh; width: ${PANEL_WIDTH}; border: 0; background: #fff;
-      box-shadow: -8px 0 32px rgba(0,0,0,.18); transform: translateX(105%); transition: transform .25s ease;
-      z-index: 2147483646; color-scheme: light; }
+    .panel { position: fixed; top: 0; right: 0; height: 100vh; width: ${PANEL_WIDTH}; border: 0; background: #00103b;
+      border-left: 1px solid #1a3f8f; box-shadow: -12px 0 40px rgba(0,6,25,.45); transform: translateX(105%);
+      transition: transform .28s cubic-bezier(.2,.8,.2,1); z-index: 2147483646; color-scheme: dark; }
     .open .panel { transform: none; }
-    .toggle { position: fixed; top: 64px; right: 16px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
-      background: #0f9488; color: #fff; font: 600 22px/1 system-ui, sans-serif; cursor: pointer; display: grid; place-items: center;
-      box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 2147483647; transition: right .25s ease, background .15s; }
-    .toggle:hover { background: #0d7c72; }
-    .open .toggle { right: min(calc(${PANEL_WIDTH} - 24px), calc(100vw - 64px)); }
-    .detail-btn { position: fixed; top: 124px; right: 16px; padding: 10px 16px; border: 0; border-radius: 999px; background: #111;
-      color: #fff; font: 600 13px/1.2 system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 2147483647; }
-    .detail-btn:hover { background: #0f9488; }
-    .detail-btn.saved { background: #0f766e; }
+    .toggle { position: fixed; top: 64px; right: 16px; width: 50px; height: 50px; padding: 0; border: 2px solid rgba(255,255,255,.18);
+      border-radius: 16px; background: linear-gradient(135deg, #1d4ed8 0%, #6d0fe0 55%, #f121f3 100%); color: #fff;
+      font: 600 20px/1 system-ui, sans-serif; cursor: pointer; display: grid; place-items: center;
+      box-shadow: 0 6px 22px rgba(109,15,224,.45), 0 0 0 4px rgba(1,147,250,.12); z-index: 2147483647;
+      transition: right .28s cubic-bezier(.2,.8,.2,1), transform .15s, box-shadow .15s; }
+    .toggle:hover { transform: translateY(-1px) scale(1.04); box-shadow: 0 8px 28px rgba(241,33,243,.5), 0 0 0 5px rgba(1,147,250,.18); }
+    .open .toggle { right: min(calc(${PANEL_WIDTH} - 25px), calc(100vw - 66px)); }
+    .detail-btn { position: fixed; top: 126px; right: 16px; padding: 10px 16px; border: 1px solid #1a3f8f; border-radius: 12px;
+      background: rgba(0,16,59,.94); color: #fff; font: 600 13px/1.2 system-ui, sans-serif; cursor: pointer;
+      box-shadow: 0 6px 22px rgba(0,6,25,.4); z-index: 2147483647; transition: background .15s, border-color .15s; }
+    .detail-btn:hover { background: linear-gradient(90deg, #1d4ed8 0%, #6d0fe0 50%, #f121f3 100%); border-color: transparent; }
+    .detail-btn.saved { border-color: #22d3a6; color: #b8ffe9; }
     .detail-btn:disabled { opacity: .6; cursor: progress; }
     .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); max-width: min(90vw, 480px); padding: 10px 18px;
-      border-radius: 8px; background: #0f766e; color: #fff; font: 500 14px/1.4 system-ui, sans-serif; text-align: center;
-      box-shadow: 0 6px 20px rgba(0,0,0,.25); z-index: 2147483647; }
-    .toast.error { background: #dc2626; }
+      border-radius: 12px; background: #0b2057; border: 1px solid #22d3a6; color: #fff; font: 500 14px/1.4 system-ui, sans-serif;
+      text-align: center; box-shadow: 0 10px 30px rgba(0,6,25,.45); z-index: 2147483647; }
+    .toast.error { border-color: #ff4d6d; }
     [hidden] { display: none !important; }
   `;
 
@@ -56,8 +60,8 @@
   shadow.innerHTML = `
     <style>${UI_CSS}</style>
     <div class="wrap">
-      <iframe class="panel" title="POD Crawler"></iframe>
-      <button class="toggle" type="button" title="Mở POD Crawler">${BAG_ICON}</button>
+      <iframe class="panel" title="POD Tiktrawl"></iframe>
+      <button class="toggle" type="button" title="Mở POD Tiktrawl">${BAG_ICON}</button>
       <button class="detail-btn" type="button" hidden></button>
       <div class="toast" hidden></div>
     </div>`;
@@ -89,7 +93,7 @@
     if (open && !panel.getAttribute('src')) panel.src = chrome.runtime.getURL('panel/panel.html');
     wrap.classList.toggle('open', open);
     toggle.innerHTML = open ? '✕' : BAG_ICON;
-    toggle.title = open ? 'Đóng' : 'Mở POD Crawler';
+    toggle.title = open ? 'Đóng' : 'Mở POD Tiktrawl';
     updateDetailButton();
   }
 
@@ -123,7 +127,7 @@
       const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
       full = extractDetail(site, doc, product.url);
     } catch (err) {
-      console.warn('[POD Crawler] Không đọc được trang chi tiết', product.url, err);
+      console.warn('[POD Tiktrawl] Không đọc được trang chi tiết', product.url, err);
       return product; // offline, blocked, or the marketplace answered with a captcha
     }
     if (!full) return product;
@@ -264,7 +268,7 @@
       try {
         cards.push(extractCard(site, card, id));
       } catch (err) {
-        console.warn('[POD Crawler] Không đọc được sản phẩm', id, err);
+        console.warn('[POD Tiktrawl] Không đọc được sản phẩm', id, err);
       }
     }
     return products.concat(await mapPooled(cards, 3, enrichFromDetailPage));

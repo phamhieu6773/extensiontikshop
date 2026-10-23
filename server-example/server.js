@@ -1,4 +1,4 @@
-// Demo server to test login + sync of the POD Crawler extension.
+// Demo server to test login + sync of the POD Tiktrawl extension.
 // Run: node server-example/server.js   (Node 18+, no dependencies)
 // Env: PORT (default 3000), API_KEY (default "demo-key")
 const http = require('http');
@@ -62,5 +62,5 @@ http
     }
   })
   .listen(PORT, () => {
-    console.log(`POD Crawler demo server: http://localhost:${PORT}  (API key: ${API_KEY})`);
+    console.log(`POD Tiktrawl demo server: http://localhost:${PORT}  (API key: ${API_KEY})`);
   });

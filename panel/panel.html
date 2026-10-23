@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>POD Crawler</title>
+  <title>POD Tiktrawl</title>
   <link rel="stylesheet" href="panel.css">
 </head>
 <body>
@@ -11,68 +11,110 @@
     <div class="brand-row">
       <div class="brand">
         <img src="../icons/icon48.png" alt="" class="logo">
-        <h1>POD Crawler</h1>
+        <div class="brand-text">
+          <h1>POD Tiktrawl</h1>
+          <span class="version" id="version"></span>
+        </div>
       </div>
-      <span class="version" id="version"></span>
+      <div class="welcome" id="welcome"></div>
     </div>
-    <nav class="sites">
-      <a class="site-logo amazon" href="https://www.amazon.com" target="_blank" rel="noopener">amazon</a>
-      <a class="site-logo etsy" href="https://www.etsy.com" target="_blank" rel="noopener">Etsy</a>
-      <a class="site-logo redbubble" href="https://www.redbubble.com" target="_blank" rel="noopener">REDBUBBLE</a>
-      <a class="site-logo ebay" href="https://www.ebay.com" target="_blank" rel="noopener"><b>e</b><b>b</b><b>a</b><b>y</b></a>
-      <a class="site-logo shein" href="https://www.shein.com" target="_blank" rel="noopener">SHEIN</a>
-      <a class="site-logo aliexpress" href="https://www.aliexpress.com" target="_blank" rel="noopener">AliExpress</a>
-      <a class="site-logo tiktok" href="https://shop.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+    <nav class="sites" aria-label="Sàn hỗ trợ">
+      <a class="site-chip" style="--dot:#ff9900" href="https://www.amazon.com" target="_blank" rel="noopener">Amazon</a>
+      <a class="site-chip" style="--dot:#f1641e" href="https://www.etsy.com" target="_blank" rel="noopener">Etsy</a>
+      <a class="site-chip" style="--dot:#e41321" href="https://www.redbubble.com" target="_blank" rel="noopener">Redbubble</a>
+      <a class="site-chip" style="--dot:#0064d2" href="https://www.ebay.com" target="_blank" rel="noopener">eBay</a>
+      <a class="site-chip" style="--dot:#d1d5db" href="https://www.shein.com" target="_blank" rel="noopener">SHEIN</a>
+      <a class="site-chip" style="--dot:#e62e04" href="https://www.aliexpress.com" target="_blank" rel="noopener">AliExpress</a>
+      <a class="site-chip" style="--dot:#25f4ee" href="https://shop.tiktok.com" target="_blank" rel="noopener">TikTok</a>
     </nav>
   </header>
 
-  <div class="welcome" id="welcome"></div>
-
   <main>
     <section id="loginView" hidden>
-      <form id="loginForm" class="login">
+      <form id="loginForm" class="login card">
+        <div class="login-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </div>
+        <h2>Kết nối tài khoản TikShop</h2>
+        <p class="muted">Dán API key lấy ở web TikShop (Tài khoản → API key extension) để đồng bộ sản phẩm.</p>
         <label>API Key
-          <input id="apiKey" autocomplete="off" spellcheck="false" placeholder="tks_... (lấy ở mục Tài khoản → API key extension)">
+          <input id="apiKey" autocomplete="off" spellcheck="false" placeholder="tks_...">
         </label>
         <div class="login-actions">
-          <button class="btn primary" type="submit" id="btnLogin">Đăng nhập</button>
-          <button class="btn outline" type="button" id="btnOffline">Dùng offline (không đồng bộ)</button>
+          <button class="btn primary" type="submit" id="btnLogin"><span class="lbl">Đăng nhập</span></button>
+          <button class="btn ghost" type="button" id="btnOffline"><span class="lbl">Dùng offline (không đồng bộ)</span></button>
         </div>
         <p class="error" id="loginError" hidden></p>
       </form>
     </section>
 
     <section id="mainView" hidden>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">Đã lấy</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statPending">0</span>
+          <span class="stat-label">Chờ đồng bộ</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statDup">0</span>
+          <span class="stat-label">Trùng lặp</span>
+        </div>
+      </div>
+
+      <button class="btn primary hero" id="btnGetAll">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        <span class="lbl">Lấy tất cả sản phẩm</span>
+      </button>
+
       <div class="actions">
-        <button class="btn primary" id="btnGetAll">Lấy tất cả sản phẩm</button>
-        <button class="btn danger" id="btnDeleteAll">Xoá tất cả (0)</button>
-        <button class="btn muted-btn" id="btnDedupe">Xoá trùng lặp (0)</button>
         <div class="dropdown">
-          <button class="btn outline" id="btnExport">Xuất sản phẩm (0) ▾</button>
+          <button class="btn ghost" id="btnExport">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+            <span class="lbl">Xuất sản phẩm (0) ▾</span>
+          </button>
           <div class="menu" id="exportMenu" hidden>
             <button type="button" data-export="csv">File CSV (mở bằng Excel)</button>
             <button type="button" data-export="json">File JSON</button>
             <button type="button" data-export="images">Tải toàn bộ ảnh</button>
           </div>
         </div>
+        <button class="btn ghost" id="btnDedupe">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="lbl">Xoá trùng lặp (0)</span>
+        </button>
+        <button class="btn ghost danger" id="btnDeleteAll">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <span class="lbl">Xoá tất cả (0)</span>
+        </button>
       </div>
 
       <div class="filters">
-        <input id="search" type="search" placeholder="Tìm theo tên, shop, ID...">
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search" type="search" placeholder="Tìm theo tên, shop, ID...">
+        </div>
         <select id="siteFilter">
           <option value="">Tất cả sàn</option>
         </select>
       </div>
 
       <ul class="products" id="list"></ul>
-      <p class="empty" id="empty" hidden></p>
-      <button class="btn outline more" id="btnMore" hidden>Xem thêm</button>
+      <div class="empty" id="empty" hidden></div>
+      <button class="btn ghost more" id="btnMore" hidden>Xem thêm</button>
     </section>
   </main>
 
   <footer class="bottom" id="footer" hidden>
-    <button class="btn outline" id="btnTop">Lên đầu trang</button>
-    <button class="btn primary" id="btnSync">Đồng bộ lên server (0)</button>
+    <button class="btn icon-btn" id="btnTop" title="Lên đầu trang" aria-label="Lên đầu trang">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <button class="btn primary" id="btnSync">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16 12 12l-4 4"/><path d="M12 12v9"/><path d="M20.4 18.4A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/></svg>
+      <span class="lbl">Đồng bộ lên server (0)</span>
+    </button>
   </footer>
 
   <dialog id="editDialog">
@@ -92,10 +134,10 @@
       <div class="images" id="editImages"></div>
       <div class="add-image">
         <input id="newImage" type="url" placeholder="Dán link ảnh...">
-        <button type="button" class="btn outline sm" id="btnAddImage">Thêm ảnh</button>
+        <button type="button" class="btn ghost sm" id="btnAddImage">Thêm ảnh</button>
       </div>
       <div class="dialog-actions">
-        <button type="button" class="btn outline" id="btnCancelEdit">Huỷ</button>
+        <button type="button" class="btn ghost" id="btnCancelEdit">Huỷ</button>
         <button type="submit" class="btn primary">Lưu</button>
       </div>
     </form>
@@ -104,8 +146,8 @@
   <dialog id="confirmDialog">
     <p id="confirmText"></p>
     <div class="dialog-actions">
-      <button type="button" class="btn outline" id="btnConfirmNo">Huỷ</button>
-      <button type="button" class="btn danger" id="btnConfirmYes">Đồng ý</button>
+      <button type="button" class="btn ghost" id="btnConfirmNo">Huỷ</button>
+      <button type="button" class="btn danger-solid" id="btnConfirmYes">Đồng ý</button>
     </div>
   </dialog>
 
