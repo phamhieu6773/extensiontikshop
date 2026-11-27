@@ -218,9 +218,9 @@ chrome.action.onClicked.addListener((tab) => {
     return;
   }
   toggleOverlay(tab.id).then(() => chrome.action.setBadgeText({ text: '', tabId: tab.id })).catch((err) => {
-    console.warn('[POD Tiktrawl] Không mở được panel trên trang này', err);
+    console.warn('[ListingRadar] Không mở được panel trên trang này', err);
     chrome.action.setBadgeBackgroundColor({ color: '#dc2626', tabId: tab.id });
     chrome.action.setBadgeText({ text: '!', tabId: tab.id });
-    chrome.action.setTitle({ title: 'POD Tiktrawl không chạy được trên trang này', tabId: tab.id });
+    chrome.action.setTitle({ title: 'ListingRadar không chạy được trên trang này', tabId: tab.id });
   });
 });

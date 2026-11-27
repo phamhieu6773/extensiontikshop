@@ -60,8 +60,8 @@
   shadow.innerHTML = `
     <style>${UI_CSS}</style>
     <div class="wrap">
-      <iframe class="panel" title="POD Tiktrawl"></iframe>
-      <button class="toggle" type="button" title="Mở POD Tiktrawl">${BAG_ICON}</button>
+      <iframe class="panel" title="ListingRadar"></iframe>
+      <button class="toggle" type="button" title="Mở ListingRadar">${BAG_ICON}</button>
       <button class="detail-btn" type="button" hidden></button>
       <div class="toast" hidden></div>
     </div>`;
@@ -93,7 +93,7 @@
     if (open && !panel.getAttribute('src')) panel.src = chrome.runtime.getURL('panel/panel.html');
     wrap.classList.toggle('open', open);
     toggle.innerHTML = open ? '✕' : BAG_ICON;
-    toggle.title = open ? 'Đóng' : 'Mở POD Tiktrawl';
+    toggle.title = open ? 'Đóng' : 'Mở ListingRadar';
     updateDetailButton();
   }
 
@@ -127,7 +127,7 @@
       const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
       full = extractDetail(site, doc, product.url);
     } catch (err) {
-      console.warn('[POD Tiktrawl] Không đọc được trang chi tiết', product.url, err);
+      console.warn('[ListingRadar] Không đọc được trang chi tiết', product.url, err);
       return product; // offline, blocked, or the marketplace answered with a captcha
     }
     if (!full) return product;
@@ -268,7 +268,7 @@
       try {
         cards.push(extractCard(site, card, id));
       } catch (err) {
-        console.warn('[POD Tiktrawl] Không đọc được sản phẩm', id, err);
+        console.warn('[ListingRadar] Không đọc được sản phẩm', id, err);
       }
     }
     return products.concat(await mapPooled(cards, 3, enrichFromDetailPage));

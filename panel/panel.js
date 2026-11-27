@@ -291,14 +291,14 @@ $('exportMenu').addEventListener('click', async (e) => {
     } else if (kind === 'images') {
       let count = 0;
       for (const p of items) {
-        const folder = `pod-tiktrawl/${[slugify(p.title), p.productId].filter(Boolean).join('-')}`;
+        const folder = `listingradar/${[slugify(p.title), p.productId].filter(Boolean).join('-')}`;
         (p.images || []).forEach((url, i) => {
           if (safeUrl(url) === '#') return;
           chrome.downloads.download({ url, filename: `${folder}/${i + 1}.${imageExt(url)}`, conflictAction: 'uniquify', saveAs: false });
           count++;
         });
       }
-      toast(`Đang tải ${count} ảnh vào thư mục Downloads/pod-tiktrawl`);
+      toast(`Đang tải ${count} ảnh vào thư mục Downloads/listingradar`);
     }
   } catch (err) {
     toast(`Lỗi xuất file: ${err.message}`, true);

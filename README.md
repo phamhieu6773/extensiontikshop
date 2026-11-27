@@ -1,4 +1,4 @@
-# POD Tiktrawl — Chrome Extension
+# ListingRadar — Chrome Extension
 
 Lấy sản phẩm từ **Etsy, Amazon, eBay, Redbubble, SHEIN, AliExpress, TikTok Shop**, quản lý, sửa, xuất file và đồng bộ lên server của bạn.
 
@@ -22,7 +22,7 @@ Sau khi sửa code: vào `chrome://extensions` → bấm nút ⟳ trên extensio
 - **Lấy tất cả sản phẩm**: lưu mọi sản phẩm đang hiển thị trên trang (cuộn hết trang trước để trang tải đủ). Cũng lấy đủ ảnh từng sản phẩm, mỗi lúc 3 sản phẩm để sàn không chặn — trang nhiều sản phẩm sẽ chờ lâu hơn.
 - **Sửa**: đổi tiêu đề, giá, tags, mô tả, thêm/xoá ảnh, chọn ảnh chính.
 - **Xoá trùng lặp**: xoá sản phẩm trùng tiêu đề hoặc trùng ảnh chính (giữ bản lấy trước).
-- **Xuất sản phẩm**: CSV (mở bằng Excel), JSON, hoặc tải toàn bộ ảnh về `Downloads/pod-tiktrawl/`.
+- **Xuất sản phẩm**: CSV (mở bằng Excel), JSON, hoặc tải toàn bộ ảnh về `Downloads/listingradar/`.
 - **Tìm kiếm / lọc theo sàn**: các nút Xoá / Xuất chỉ áp dụng cho danh sách đang lọc.
 - **Đồng bộ lên server**: gửi các sản phẩm chưa đồng bộ lên server.
 
